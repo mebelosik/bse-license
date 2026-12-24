@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bse-license
+    runtime: python
+    plan: starter
+    buildCommand: "echo build-ok"
+    startCommand: "python3 server.py"
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DB_PATH
+        value: /var/data/licenses.db
+    disk:
+      name: bse-data
+      mountPath: /var/data
+      sizeGB: 1
